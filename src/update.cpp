@@ -3,7 +3,10 @@
 
 void initialize_state(State& state) {
     state = {};
-    state.atom_scale = 1.0f;
+    state.view_mode = VIEW_RESIDUES;
+    state.selection_atom = -1;
+    state.selection_residue = -1;
+    state.selection_chain = -1;
     state.camera_yaw = 0.0f;
     state.camera_pitch = glm::radians(20.0f);
     state.camera_distance = 10.0f;
@@ -29,9 +32,20 @@ glm::vec3 camera_position(const State& state) {
     return state.camera_target + state.camera_distance * offset;
 }
 
+glm::mat4 view_matrix(const State& state) {
+    return glm::lookAt(camera_position(state), state.camera_target, glm::vec3(0, 1, 0));
+}
+
+glm::mat4 projection_matrix(float aspect) {
+    // Protein je velik desetak do stotinak angstrema, pa je far plane veliki.
+    return glm::perspective(glm::radians(45.0f), aspect, 1.0f, 2000.0f);
+}
+
 void update(State& state, const Input& input) {
-    if (input.mode_pressed == 1) state.atom_scale = 1.0f;
-    if (input.mode_pressed == 2) state.atom_scale = 0.3f;
+    if (input.mode_pressed == 1) state.view_mode = VIEW_RESIDUES;
+    if (input.mode_pressed == 2) state.view_mode = VIEW_BALL_AND_STICK;
+    if (input.mode_pressed == 3) state.view_mode = VIEW_BACKBONE;
+    if (input.mode_pressed == 4) state.view_mode = VIEW_RIBBON;
     if (input.wireframe_pressed) state.wireframe = !state.wireframe;
     if (input.reset_pressed) reset_camera(state);
 

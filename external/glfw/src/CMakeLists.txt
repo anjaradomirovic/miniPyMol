@@ -8,7 +8,7 @@ add_library(glfw ${GLFW_LIBRARY_TYPE}
                  null_init.c null_monitor.c null_window.c null_joystick.c)
 
 # The time, thread and module code is shared between all backends on a given OS,
-# including the null backend, which still needs those bits to be functional
+# including the null backends, which still needs those bits to be functional
 if (APPLE)
     target_sources(glfw PRIVATE cocoa_time.h cocoa_time.c posix_thread.h
                                 posix_module.c posix_thread.c)

@@ -60,7 +60,7 @@ list(APPEND CMAKE_MODULE_PATH "${GLFW_SOURCE_DIR}/CMake/modules")
 find_package(Threads REQUIRED)
 
 #--------------------------------------------------------------------
-# Report backend selection
+# Report backends selection
 #--------------------------------------------------------------------
 if (GLFW_BUILD_WIN32)
     message(STATUS "Including Win32 support")

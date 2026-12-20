@@ -16,14 +16,29 @@ add_subdirectory(external/glfw)
 add_library(glad STATIC external/glad/src/gl.c)
 target_include_directories(glad PUBLIC external/glad/include)
 
+# Dear ImGui (bocni panel)
+add_library(imgui STATIC
+        external/imgui/imgui.cpp
+        external/imgui/imgui_draw.cpp
+        external/imgui/imgui_tables.cpp
+        external/imgui/imgui_widgets.cpp
+        external/imgui/backends/imgui_impl_glfw.cpp
+        external/imgui/backends/imgui_impl_opengl3.cpp)
+target_include_directories(imgui PUBLIC external/imgui)
+target_link_libraries(imgui PUBLIC glfw ${CMAKE_DL_LIBS})
+
 add_executable(miniPyMol
         src/main.cpp
         src/update.cpp
         src/pdb.cpp
+        src/mesh.cpp
+        src/files.cpp
+        src/picking.cpp
+        src/gui.cpp
         src/rendering.cpp)
 
 target_include_directories(miniPyMol PRIVATE src external/glm)
-target_link_libraries(miniPyMol PRIVATE glfw glad ${CMAKE_DL_LIBS})
+target_link_libraries(miniPyMol PRIVATE glfw glad imgui ${CMAKE_DL_LIBS})
 
 # Putanje do shadera i podataka (kao RG_SHADER_DIR na vezbama)
 target_compile_definitions(miniPyMol PRIVATE
